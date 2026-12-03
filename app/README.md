@@ -7,14 +7,14 @@ Product client for the Base Command clone.
 Requires **Developer Mode** (Flutter plugins use symlinks) and Firebase Android config:
 
 - Place `google-services.json` at `android/app/google-services.json` (gitignored)
-- Copy `dart_defines.example.json` → `dart_defines.json` and set `FIREBASE_ANDROID_API_KEY` (gitignored — never commit)
+- Copy `lib/firebase_secrets.example.dart` → `lib/firebase_secrets.dart` and paste your Android API key (gitignored — never commit). This is what IDE Run / hot restart use.
 - Email/Password Auth + Firestore enabled on project `base-command-clone-is543`
 
 ```bash
 cd app
 flutter pub get
 # Android emulator (recommended for Firebase Auth):
-flutter run --dart-define-from-file=dart_defines.json
+flutter run
 ```
 
 Chrome/web is not configured for this Firebase app yet.

@@ -1,10 +1,12 @@
 // Generated for project base-command-clone-is543 (Android app registered).
-// The Android API key is NOT committed — pass it at build time via
-// `--dart-define-from-file=dart_defines.json` (see dart_defines.example.json).
+// API key lives in gitignored [firebase_secrets.dart] (see firebase_secrets.example.dart).
+// Optional override: --dart-define=FIREBASE_ANDROID_API_KEY=...
 // ignore_for_file: type=lint
 import 'package:firebase_core/firebase_core.dart' show FirebaseOptions;
 import 'package:flutter/foundation.dart'
     show defaultTargetPlatform, kIsWeb, TargetPlatform;
+
+import 'firebase_secrets.dart';
 
 class DefaultFirebaseOptions {
   static FirebaseOptions get currentPlatform {
@@ -29,9 +31,11 @@ class DefaultFirebaseOptions {
     }
   }
 
-  /// Compile-time inject: `flutter run --dart-define-from-file=dart_defines.json`
+  /// Prefer compile-time `--dart-define`; otherwise [firebaseAndroidApiKey]
+  /// from gitignored `firebase_secrets.dart` (works with IDE Run + hot restart).
   static const String androidApiKey = String.fromEnvironment(
     'FIREBASE_ANDROID_API_KEY',
+    defaultValue: firebaseAndroidApiKey,
   );
 
   static const FirebaseOptions android = FirebaseOptions(

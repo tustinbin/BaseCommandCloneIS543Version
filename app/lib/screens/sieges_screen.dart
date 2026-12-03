@@ -18,14 +18,20 @@ class SiegesScreen extends StatelessWidget {
         locked: false,
       ),
       (
-        title: 'Spacing Test — 2-per-cell',
+        title: 'Crisis Situation — Hard',
         bg: AssetPaths.hoth,
+        siegeId: 'siege_crisis',
+        locked: false,
+      ),
+      (
+        title: 'Spacing Test — 2-per-cell',
+        bg: AssetPaths.tatooine,
         siegeId: 'siege_spacing',
         locked: false,
       ),
       (
         title: 'Solo Placement — 1-per-cell',
-        bg: AssetPaths.tatooine,
+        bg: AssetPaths.endor,
         siegeId: 'siege_solo',
         locked: false,
       ),

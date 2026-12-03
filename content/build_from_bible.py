@@ -557,6 +557,172 @@ def _siege_solo_script() -> list[dict]:
     return s
 
 
+def _siege_crisis_script() -> list[dict]:
+    """Class-demo hard siege: dense multi-spawns, speed rushes, AT-AT (no heroes)."""
+    trooper = "stormtrooper"
+    probe = "probe_droid"
+    probe_perks = ["speed_acceleration"]
+    speeder = "speeder_bike"
+    speeder_perks = ["speed_acceleration"]
+    tie = "tie_fighter"
+    interceptor = "tie_interceptor"
+    at_st = "at_st"
+    at_at = "at_at"
+    s: list[dict] = []
+
+    def add(turn: int, rows: list[tuple]) -> None:
+        for unit, sector, perks in rows:
+            s.append(_spawn(turn, unit, sector, perks=perks))
+
+    # Shock 1–3: fill outer (2 per sector) — probes/speeders race in after advance.
+    add(
+        1,
+        [
+            (probe, 0, probe_perks),
+            (trooper, 0, None),
+            (speeder, 1, speeder_perks),
+            (probe, 1, probe_perks),
+            (trooper, 2, None),
+            (probe, 2, probe_perks),
+            (speeder, 3, speeder_perks),
+            (probe, 3, probe_perks),
+        ],
+    )
+    add(
+        2,
+        [
+            (probe, 0, probe_perks),
+            (speeder, 0, speeder_perks),
+            (trooper, 1, None),
+            (probe, 1, probe_perks),
+            (speeder, 2, speeder_perks),
+            (trooper, 2, None),
+            (probe, 3, probe_perks),
+            (tie, 3, None),
+        ],
+    )
+    add(
+        3,
+        [
+            (speeder, 0, speeder_perks),
+            (probe, 0, probe_perks),
+            (interceptor, 1, None),
+            (probe, 1, probe_perks),
+            (speeder, 2, speeder_perks),
+            (trooper, 2, None),
+            (at_st, 3, None),
+            (probe, 3, probe_perks),
+        ],
+    )
+
+    # Grind 4–7: heavies + sustained 4–6 pressure.
+    add(
+        4,
+        [
+            (at_st, 0, None),
+            (trooper, 0, None),
+            (probe, 1, probe_perks),
+            (interceptor, 2, None),
+            (speeder, 2, speeder_perks),
+            (trooper, 3, None),
+        ],
+    )
+    add(
+        5,
+        [
+            (probe, 0, probe_perks),
+            (tie, 1, None),
+            (at_st, 1, None),
+            (speeder, 2, speeder_perks),
+            (trooper, 3, None),
+            (interceptor, 3, None),
+        ],
+    )
+    add(
+        6,
+        [
+            (at_st, 2, None),
+            (probe, 0, probe_perks),
+            (speeder, 1, speeder_perks),
+            (trooper, 1, None),
+            (interceptor, 0, None),
+            (probe, 3, probe_perks),
+        ],
+    )
+    add(
+        7,
+        [
+            (trooper, 0, None),
+            (at_st, 1, None),
+            (probe, 2, probe_perks),
+            (speeder, 2, speeder_perks),
+            (interceptor, 3, None),
+            (tie, 3, None),
+        ],
+    )
+
+    # Crush 8–12: AT-ATs + escorts (still no heroes).
+    add(
+        8,
+        [
+            (at_at, 0, None),
+            (probe, 0, probe_perks),
+            (interceptor, 1, None),
+            (speeder, 2, speeder_perks),
+            (at_st, 3, None),
+            (trooper, 3, None),
+        ],
+    )
+    add(
+        9,
+        [
+            (at_at, 2, None),
+            (probe, 1, probe_perks),
+            (speeder, 1, speeder_perks),
+            (interceptor, 0, None),
+            (trooper, 3, None),
+            (at_st, 3, None),
+        ],
+    )
+    add(
+        10,
+        [
+            (at_st, 0, None),
+            (interceptor, 0, None),
+            (at_at, 1, None),
+            (probe, 2, probe_perks),
+            (speeder, 3, speeder_perks),
+            (trooper, 2, None),
+        ],
+    )
+    add(
+        11,
+        [
+            (at_at, 3, None),
+            (probe, 0, probe_perks),
+            (interceptor, 1, None),
+            (speeder, 1, speeder_perks),
+            (at_st, 2, None),
+            (trooper, 2, None),
+        ],
+    )
+    add(
+        12,
+        [
+            (at_at, 0, None),
+            (at_at, 2, None),
+            (interceptor, 1, None),
+            (interceptor, 3, None),
+            (probe, 1, probe_perks),
+            (speeder, 3, speeder_perks),
+            (at_st, 0, None),
+            (trooper, 2, None),
+        ],
+    )
+
+    return s
+
+
 def build_sieges() -> dict:
     pool = [
         "rebel_soldier",
@@ -610,6 +776,20 @@ def build_sieges() -> dict:
                 "excludeAtAt": True,
                 "spawnScript": _siege_solo_script(),
                 "lastScriptedTurn": 2,
+            },
+            {
+                "id": "siege_crisis",
+                "name": "Crisis Situation",
+                "unlock": "always",
+                "difficulty": "hard_presentation",
+                "confidence": "invented (product)",
+                "starScoreThresholds": {"1": 600, "2": 1400, "3": 2400},
+                "starPotsCredits": {"1": 50, "2": 100, "3": 150},
+                "unitPool": list(pool),
+                "excludeEnemyHeroes": True,
+                "excludeAtAt": False,
+                "spawnScript": _siege_crisis_script(),
+                "lastScriptedTurn": 13,
             },
         ],
     }

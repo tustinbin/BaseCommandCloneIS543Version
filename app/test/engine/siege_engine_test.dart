@@ -54,6 +54,30 @@ void main() {
     expect(engine.state.phase, SiegePhase.player);
   });
 
+  test('siege_crisis opens with a full outer-ring wave including AT-AT later', () {
+    final engine = SiegeEngine.start(
+      catalog: catalog,
+      siegeId: 'siege_crisis',
+      starDeckEntries: starterDeck(),
+      seed: 1,
+    );
+    expect(engine.state.enemies.length, 8);
+    expect(
+      engine.state.enemies.every((e) => e.range == 4),
+      isTrue,
+    );
+    final siege = catalog.requireSiege('siege_crisis');
+    expect(siege.lastScriptedTurn, 13);
+    expect(
+      siege.spawnScript.any((e) => e.unitId == 'at_at'),
+      isTrue,
+    );
+    expect(
+      siege.spawnScript.any((e) => e.unitId == 'darth_vader'),
+      isFalse,
+    );
+  });
+
   test('range check: soldier cannot engage range-4 enemy', () {
     final engine = SiegeEngine.start(
       catalog: catalog,

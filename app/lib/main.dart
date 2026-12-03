@@ -18,12 +18,12 @@ Future<void> main() async {
   SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
 
   final firebaseOptions = DefaultFirebaseOptions.currentPlatform;
-  if (firebaseOptions.apiKey.isEmpty) {
+  if (firebaseOptions.apiKey.isEmpty ||
+      firebaseOptions.apiKey.startsWith('PASTE_')) {
     throw StateError(
-      'Missing FIREBASE_ANDROID_API_KEY.\n'
-      'Copy app/dart_defines.example.json → app/dart_defines.json, paste your '
-      'Android API key, then run:\n'
-      '  flutter run --dart-define-from-file=dart_defines.json',
+      'Missing Firebase Android API key.\n'
+      'Copy lib/firebase_secrets.example.dart → lib/firebase_secrets.dart '
+      'and paste your key (file is gitignored).',
     );
   }
   await Firebase.initializeApp(options: firebaseOptions);

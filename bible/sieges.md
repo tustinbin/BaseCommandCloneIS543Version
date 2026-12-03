@@ -77,6 +77,36 @@ Use to verify alone (non-stack) cell centers after spoke tuning.
 
 ---
 
+## Class presentation hard — `siege_crisis`
+
+| Field | Value | Confidence | Evidence |
+|-------|-------|------------|----------|
+| id | `siege_crisis` | invented (product) | class demo 2026-12-03 |
+| name | Crisis Situation | inferred | campaign index name |
+| unlock | always (sieges list) | invented (product) | |
+| Difficulty | Short brutal onslaught — dense multi-spawns, speed rushes, AT-ST / AT-AT / interceptors | invented (product) | presentation |
+| star1 score threshold | **600** | invented (product) | |
+| star2 score threshold | **1400** | invented (product) | |
+| star3 score threshold | **2400** | invented (product) | |
+| star pots | 50 / 100 / 150 | invented (product) | same as siege_01 |
+| unit pool | Soldier, T-47, A-Wing, X-Wing (standard) | invented (product) | |
+| enemy heroes | None (no Vader / bounty hunters) | invented (product) | untested hero AI |
+| AT-AT | Allowed | invented (product) | |
+
+### Spawn script (`invented` — dense + fast)
+
+Sectors: `N=0`, `E=1`, `S=2`, `W=3`. Default spawn range 4 (max 2/cell).  
+**~70 enemies across turns 1–12**; turn 13 = no spawn (clear remaining). Built by `content/build_from_bible.py`.
+
+| Phase | Turns | Pattern |
+|-------|-------|---------|
+| Shock | 1–3 | Up to 8/turn (fill outer ring); heavy probe / speeder mix |
+| Grind | 4–7 | 4–6/turn; AT-ST + interceptor + troopers |
+| Crush | 8–12 | AT-AT escorts + interceptor / speeder packs |
+| Clear | 13 | No spawn; `lastScriptedTurn` = 13 |
+
+---
+
 ## Campaign index (names — observed)
 
 Daily siege: wiki notes rotating daily with bonus credits — optional / post-class.

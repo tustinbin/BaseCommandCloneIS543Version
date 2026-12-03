@@ -8,5 +8,10 @@ xcuserdata/
 DerivedData/
 .swiftpm/
 GoogleService-Info.plist
+google-services.json
+**/google-services.json
 .env
 .env.*
+# Firebase / Flutter secrets (never commit real keys)
+app/dart_defines.json
+dart_defines.json

@@ -17,7 +17,16 @@ Future<void> main() async {
   ]);
   SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
 
-  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  final firebaseOptions = DefaultFirebaseOptions.currentPlatform;
+  if (firebaseOptions.apiKey.isEmpty) {
+    throw StateError(
+      'Missing FIREBASE_ANDROID_API_KEY.\n'
+      'Copy app/dart_defines.example.json → app/dart_defines.json, paste your '
+      'Android API key, then run:\n'
+      '  flutter run --dart-define-from-file=dart_defines.json',
+    );
+  }
+  await Firebase.initializeApp(options: firebaseOptions);
   await ContentCatalog.load();
   await ArtLookup.load();
 

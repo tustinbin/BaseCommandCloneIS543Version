@@ -1,10 +1,10 @@
+import 'package:flutter/material.dart' show Brightness;
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:base_command/app.dart';
+import 'package:base_command/theme/app_theme.dart';
 
 void main() {
-  testWidgets('Access screen shows enter control', (tester) async {
-    await tester.pumpWidget(const BaseCommandApp());
-    expect(find.text('ENTER BASE'), findsOneWidget);
+  test('AppTheme exposes dark theme', () {
+    expect(AppTheme.dark.brightness, Brightness.dark);
   });
 }

@@ -426,8 +426,8 @@
       "category": "base_boost",
       "maxCopies": 2,
       "starter": true,
-      "confidence": "observed + inferred starter",
-      "effect": "Rehabilitate the destroyed shields, or overdose the alive shields. The overcharged shield lasts until the next turn starts.",
+      "confidence": "invented (product)",
+      "effect": "Restore all broken shields to intact (blue). Overcharge all shields that were already intact (purple). Overcharge lasts until that sector is hit.",
       "ambiguous": false,
       "priceCredits": null
     },
@@ -691,7 +691,7 @@
       "maxCopies": 2,
       "starter": true,
       "confidence": "observed + inferred starter",
-      "effect": "Grants Squad Leader Perk when equipped on a unit card.",
+      "effect": "Equip on a unit: grants Squad Leader. When that unit finishes combat and leaves hand, draw 1 **unit** into the empty slot (self-replace).",
       "ambiguous": false,
       "priceCredits": null
     },

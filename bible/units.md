@@ -31,10 +31,21 @@ Perk ids: [`perks.md`](perks.md).
 
 | Rank | Atk | FP | Eva | HP | Range | Confidence |
 |------|-----|----|-----|----|-------|------------|
-| 0 | 2 | 4 | 3 | **7** | Zone 1 | observed (wiki; video had 8) |
-| 1 | 2 | 4 | 3 | 7 | Zone 2 | observed |
-| 2 | 3 | 4 | 3 | 7 | Zone 3 | observed |
-| 3 | 3 | 5 | 3 | 8 | All zones | observed |
+| 0 | 2 | 4 | 3 | **7** | 1 sector | observed (wiki; video had 8) |
+| 1 | 2 | 4 | 3 | 7 | 2 sectors | observed |
+| 2 | 3 | 4 | 3 | 7 | 3 sectors | observed |
+| 3 | 3 | 5 | 3 | 8 | All 4 sectors | observed |
+
+**Zone unlock (grill 2026-11-30):** A “zone” is a board **sector** (NW/NE/SE/SW); the A-Wing may attack **any range 1–4** in an unlocked sector.
+
+- Rank / zones are owned by the **card instance** (not shared across all A-Wings).
+- Unit pile has 4 A-Wing copies → each starts with a **unique** sector (shuffled NW/NE/SE/SW).
+- On **win**: rank +1; unlock one more sector chosen at random from those still locked (rank 3 → all four).
+- On **loss**: that instance → rank 0 and a **new** single random sector.
+- On **stalemate**: no rank/zone change.
+- Instance keeps rank/zones through discard → reshuffle → redraw.
+- UI: small black “pizza” pie overlay on the card (top corner); board highlights match unlocked sectors.
+- Elite Training rank-up on an A-Wing also unlocks a sector (same as a win rank-up step).
 
 ### x_wing — X-Wing (range 3–4)
 

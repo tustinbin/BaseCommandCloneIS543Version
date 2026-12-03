@@ -11,9 +11,24 @@ class SiegesScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final missions = [
-      (title: 'Siege 01 — Easy', bg: AssetPaths.endor),
-      (title: 'Siege 02 — (locked stub)', bg: AssetPaths.hoth),
-      (title: 'Siege 03 — (locked stub)', bg: AssetPaths.tatooine),
+      (
+        title: 'Siege 01 — Easy',
+        bg: AssetPaths.endor,
+        siegeId: 'siege_01',
+        locked: false,
+      ),
+      (
+        title: 'Spacing Test — 2-per-cell',
+        bg: AssetPaths.hoth,
+        siegeId: 'siege_spacing',
+        locked: false,
+      ),
+      (
+        title: 'Solo Placement — 1-per-cell',
+        bg: AssetPaths.tatooine,
+        siegeId: 'siege_solo',
+        locked: false,
+      ),
     ];
 
     return Scaffold(
@@ -67,14 +82,15 @@ class SiegesScreen extends StatelessWidget {
                                     children: [
                                       Expanded(child: Text(m.title)),
                                       FilledButton(
-                                        onPressed: index == 0
-                                            ? () {
+                                        onPressed: m.locked
+                                            ? null
+                                            : () {
                                                 Navigator.of(context)
                                                     .pushNamed(
                                                   AppRoutes.briefing,
+                                                  arguments: m.siegeId,
                                                 );
-                                              }
-                                            : null,
+                                              },
                                         child: const Text('START'),
                                       ),
                                     ],

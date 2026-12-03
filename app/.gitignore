@@ -50,3 +50,7 @@ app.*.map.json
 # Local junctions to ../design/current/assets and ../content (recreate via tool/link_assets.ps1)
 /assets/art/
 /assets/content/
+
+# Firebase local config (download from console; do not commit)
+/android/app/google-services.json
+/ios/Runner/GoogleService-Info.plist

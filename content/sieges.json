@@ -12,12 +12,12 @@
       "id": "siege_01",
       "name": "Welcome to Base Command / The First Line",
       "unlock": "always",
-      "difficulty": "easy_tutorial",
+      "difficulty": "easy_longevity",
       "confidence": "invented (product)",
       "starScoreThresholds": {
-        "1": 100,
-        "2": 250,
-        "3": 500
+        "1": 400,
+        "2": 1000,
+        "3": 2000
       },
       "starPotsCredits": {
         "1": 50,
@@ -96,6 +96,15 @@
           "perks": []
         },
         {
+          "turn": 6,
+          "unitId": "probe_droid",
+          "sector": 0,
+          "range": 4,
+          "perks": [
+            "speed_acceleration"
+          ]
+        },
+        {
           "turn": 7,
           "unitId": "stormtrooper",
           "sector": 1,
@@ -110,9 +119,754 @@
           "perks": [
             "speed_acceleration"
           ]
+        },
+        {
+          "turn": 8,
+          "unitId": "stormtrooper",
+          "sector": 2,
+          "range": 4,
+          "perks": []
+        },
+        {
+          "turn": 8,
+          "unitId": "speeder_bike",
+          "sector": 3,
+          "range": 4,
+          "perks": []
+        },
+        {
+          "turn": 9,
+          "unitId": "probe_droid",
+          "sector": 1,
+          "range": 4,
+          "perks": [
+            "speed_acceleration"
+          ]
+        },
+        {
+          "turn": 9,
+          "unitId": "tie_fighter",
+          "sector": 0,
+          "range": 4,
+          "perks": []
+        },
+        {
+          "turn": 10,
+          "unitId": "stormtrooper",
+          "sector": 2,
+          "range": 4,
+          "perks": []
+        },
+        {
+          "turn": 10,
+          "unitId": "probe_droid",
+          "sector": 3,
+          "range": 4,
+          "perks": [
+            "speed_acceleration"
+          ]
+        },
+        {
+          "turn": 11,
+          "unitId": "stormtrooper",
+          "sector": 1,
+          "range": 4,
+          "perks": []
+        },
+        {
+          "turn": 11,
+          "unitId": "tie_interceptor",
+          "sector": 0,
+          "range": 4,
+          "perks": []
+        },
+        {
+          "turn": 12,
+          "unitId": "probe_droid",
+          "sector": 2,
+          "range": 4,
+          "perks": [
+            "speed_acceleration"
+          ]
+        },
+        {
+          "turn": 12,
+          "unitId": "stormtrooper",
+          "sector": 3,
+          "range": 4,
+          "perks": []
+        },
+        {
+          "turn": 13,
+          "unitId": "at_st",
+          "sector": 0,
+          "range": 4,
+          "perks": []
+        },
+        {
+          "turn": 13,
+          "unitId": "probe_droid",
+          "sector": 1,
+          "range": 4,
+          "perks": [
+            "speed_acceleration"
+          ]
+        },
+        {
+          "turn": 14,
+          "unitId": "stormtrooper",
+          "sector": 2,
+          "range": 4,
+          "perks": []
+        },
+        {
+          "turn": 14,
+          "unitId": "tie_fighter",
+          "sector": 3,
+          "range": 4,
+          "perks": []
+        },
+        {
+          "turn": 15,
+          "unitId": "stormtrooper",
+          "sector": 0,
+          "range": 4,
+          "perks": []
+        },
+        {
+          "turn": 15,
+          "unitId": "speeder_bike",
+          "sector": 2,
+          "range": 4,
+          "perks": []
+        },
+        {
+          "turn": 16,
+          "unitId": "probe_droid",
+          "sector": 1,
+          "range": 4,
+          "perks": [
+            "speed_acceleration"
+          ]
+        },
+        {
+          "turn": 16,
+          "unitId": "at_st",
+          "sector": 3,
+          "range": 4,
+          "perks": []
+        },
+        {
+          "turn": 16,
+          "unitId": "stormtrooper",
+          "sector": 0,
+          "range": 4,
+          "perks": []
+        },
+        {
+          "turn": 17,
+          "unitId": "tie_interceptor",
+          "sector": 1,
+          "range": 4,
+          "perks": []
+        },
+        {
+          "turn": 17,
+          "unitId": "stormtrooper",
+          "sector": 2,
+          "range": 4,
+          "perks": []
+        },
+        {
+          "turn": 18,
+          "unitId": "stormtrooper",
+          "sector": 0,
+          "range": 4,
+          "perks": []
+        },
+        {
+          "turn": 18,
+          "unitId": "probe_droid",
+          "sector": 3,
+          "range": 4,
+          "perks": [
+            "speed_acceleration"
+          ]
+        },
+        {
+          "turn": 18,
+          "unitId": "tie_fighter",
+          "sector": 1,
+          "range": 4,
+          "perks": []
+        },
+        {
+          "turn": 19,
+          "unitId": "at_st",
+          "sector": 2,
+          "range": 4,
+          "perks": []
+        },
+        {
+          "turn": 19,
+          "unitId": "stormtrooper",
+          "sector": 3,
+          "range": 4,
+          "perks": []
+        },
+        {
+          "turn": 20,
+          "unitId": "probe_droid",
+          "sector": 0,
+          "range": 4,
+          "perks": [
+            "speed_acceleration"
+          ]
+        },
+        {
+          "turn": 20,
+          "unitId": "tie_interceptor",
+          "sector": 2,
+          "range": 4,
+          "perks": []
+        },
+        {
+          "turn": 20,
+          "unitId": "stormtrooper",
+          "sector": 1,
+          "range": 4,
+          "perks": []
+        },
+        {
+          "turn": 21,
+          "unitId": "at_st",
+          "sector": 0,
+          "range": 4,
+          "perks": []
+        },
+        {
+          "turn": 21,
+          "unitId": "stormtrooper",
+          "sector": 2,
+          "range": 4,
+          "perks": []
+        },
+        {
+          "turn": 21,
+          "unitId": "probe_droid",
+          "sector": 1,
+          "range": 4,
+          "perks": [
+            "speed_acceleration"
+          ]
+        },
+        {
+          "turn": 22,
+          "unitId": "tie_interceptor",
+          "sector": 3,
+          "range": 4,
+          "perks": []
+        },
+        {
+          "turn": 22,
+          "unitId": "speeder_bike",
+          "sector": 0,
+          "range": 4,
+          "perks": []
+        },
+        {
+          "turn": 22,
+          "unitId": "stormtrooper",
+          "sector": 1,
+          "range": 4,
+          "perks": []
+        },
+        {
+          "turn": 23,
+          "unitId": "at_st",
+          "sector": 2,
+          "range": 4,
+          "perks": []
+        },
+        {
+          "turn": 23,
+          "unitId": "stormtrooper",
+          "sector": 1,
+          "range": 4,
+          "perks": []
+        },
+        {
+          "turn": 23,
+          "unitId": "tie_fighter",
+          "sector": 3,
+          "range": 4,
+          "perks": []
+        },
+        {
+          "turn": 24,
+          "unitId": "tie_interceptor",
+          "sector": 0,
+          "range": 4,
+          "perks": []
+        },
+        {
+          "turn": 24,
+          "unitId": "probe_droid",
+          "sector": 2,
+          "range": 4,
+          "perks": [
+            "speed_acceleration"
+          ]
+        },
+        {
+          "turn": 24,
+          "unitId": "at_st",
+          "sector": 1,
+          "range": 4,
+          "perks": []
         }
       ],
-      "lastScriptedTurn": 8
+      "lastScriptedTurn": 25
+    },
+    {
+      "id": "siege_spacing",
+      "name": "Spacing Test (2-per-cell)",
+      "unlock": "always",
+      "difficulty": "debug_spacing",
+      "confidence": "invented (product)",
+      "starScoreThresholds": {
+        "1": 100,
+        "2": 250,
+        "3": 500
+      },
+      "starPotsCredits": {
+        "1": 0,
+        "2": 0,
+        "3": 0
+      },
+      "unitPool": [
+        "rebel_soldier",
+        "t47_airspeeder",
+        "a_wing",
+        "x_wing"
+      ],
+      "excludeEnemyHeroes": true,
+      "excludeAtAt": true,
+      "spawnScript": [
+        {
+          "turn": 1,
+          "unitId": "stormtrooper",
+          "sector": 0,
+          "range": 1,
+          "perks": []
+        },
+        {
+          "turn": 1,
+          "unitId": "probe_droid",
+          "sector": 0,
+          "range": 1,
+          "perks": [
+            "speed_acceleration"
+          ]
+        },
+        {
+          "turn": 1,
+          "unitId": "stormtrooper",
+          "sector": 0,
+          "range": 2,
+          "perks": []
+        },
+        {
+          "turn": 1,
+          "unitId": "probe_droid",
+          "sector": 0,
+          "range": 2,
+          "perks": [
+            "speed_acceleration"
+          ]
+        },
+        {
+          "turn": 1,
+          "unitId": "stormtrooper",
+          "sector": 0,
+          "range": 3,
+          "perks": []
+        },
+        {
+          "turn": 1,
+          "unitId": "probe_droid",
+          "sector": 0,
+          "range": 3,
+          "perks": [
+            "speed_acceleration"
+          ]
+        },
+        {
+          "turn": 1,
+          "unitId": "stormtrooper",
+          "sector": 0,
+          "range": 4,
+          "perks": []
+        },
+        {
+          "turn": 1,
+          "unitId": "probe_droid",
+          "sector": 0,
+          "range": 4,
+          "perks": [
+            "speed_acceleration"
+          ]
+        },
+        {
+          "turn": 1,
+          "unitId": "stormtrooper",
+          "sector": 1,
+          "range": 1,
+          "perks": []
+        },
+        {
+          "turn": 1,
+          "unitId": "probe_droid",
+          "sector": 1,
+          "range": 1,
+          "perks": [
+            "speed_acceleration"
+          ]
+        },
+        {
+          "turn": 1,
+          "unitId": "stormtrooper",
+          "sector": 1,
+          "range": 2,
+          "perks": []
+        },
+        {
+          "turn": 1,
+          "unitId": "probe_droid",
+          "sector": 1,
+          "range": 2,
+          "perks": [
+            "speed_acceleration"
+          ]
+        },
+        {
+          "turn": 1,
+          "unitId": "stormtrooper",
+          "sector": 1,
+          "range": 3,
+          "perks": []
+        },
+        {
+          "turn": 1,
+          "unitId": "probe_droid",
+          "sector": 1,
+          "range": 3,
+          "perks": [
+            "speed_acceleration"
+          ]
+        },
+        {
+          "turn": 1,
+          "unitId": "stormtrooper",
+          "sector": 1,
+          "range": 4,
+          "perks": []
+        },
+        {
+          "turn": 1,
+          "unitId": "probe_droid",
+          "sector": 1,
+          "range": 4,
+          "perks": [
+            "speed_acceleration"
+          ]
+        },
+        {
+          "turn": 1,
+          "unitId": "stormtrooper",
+          "sector": 2,
+          "range": 1,
+          "perks": []
+        },
+        {
+          "turn": 1,
+          "unitId": "probe_droid",
+          "sector": 2,
+          "range": 1,
+          "perks": [
+            "speed_acceleration"
+          ]
+        },
+        {
+          "turn": 1,
+          "unitId": "stormtrooper",
+          "sector": 2,
+          "range": 2,
+          "perks": []
+        },
+        {
+          "turn": 1,
+          "unitId": "probe_droid",
+          "sector": 2,
+          "range": 2,
+          "perks": [
+            "speed_acceleration"
+          ]
+        },
+        {
+          "turn": 1,
+          "unitId": "stormtrooper",
+          "sector": 2,
+          "range": 3,
+          "perks": []
+        },
+        {
+          "turn": 1,
+          "unitId": "probe_droid",
+          "sector": 2,
+          "range": 3,
+          "perks": [
+            "speed_acceleration"
+          ]
+        },
+        {
+          "turn": 1,
+          "unitId": "stormtrooper",
+          "sector": 2,
+          "range": 4,
+          "perks": []
+        },
+        {
+          "turn": 1,
+          "unitId": "probe_droid",
+          "sector": 2,
+          "range": 4,
+          "perks": [
+            "speed_acceleration"
+          ]
+        },
+        {
+          "turn": 1,
+          "unitId": "stormtrooper",
+          "sector": 3,
+          "range": 1,
+          "perks": []
+        },
+        {
+          "turn": 1,
+          "unitId": "probe_droid",
+          "sector": 3,
+          "range": 1,
+          "perks": [
+            "speed_acceleration"
+          ]
+        },
+        {
+          "turn": 1,
+          "unitId": "stormtrooper",
+          "sector": 3,
+          "range": 2,
+          "perks": []
+        },
+        {
+          "turn": 1,
+          "unitId": "probe_droid",
+          "sector": 3,
+          "range": 2,
+          "perks": [
+            "speed_acceleration"
+          ]
+        },
+        {
+          "turn": 1,
+          "unitId": "stormtrooper",
+          "sector": 3,
+          "range": 3,
+          "perks": []
+        },
+        {
+          "turn": 1,
+          "unitId": "probe_droid",
+          "sector": 3,
+          "range": 3,
+          "perks": [
+            "speed_acceleration"
+          ]
+        },
+        {
+          "turn": 1,
+          "unitId": "stormtrooper",
+          "sector": 3,
+          "range": 4,
+          "perks": []
+        },
+        {
+          "turn": 1,
+          "unitId": "probe_droid",
+          "sector": 3,
+          "range": 4,
+          "perks": [
+            "speed_acceleration"
+          ]
+        }
+      ],
+      "lastScriptedTurn": 2
+    },
+    {
+      "id": "siege_solo",
+      "name": "Solo Placement Test (1-per-cell)",
+      "unlock": "always",
+      "difficulty": "debug_solo",
+      "confidence": "invented (product)",
+      "starScoreThresholds": {
+        "1": 100,
+        "2": 250,
+        "3": 500
+      },
+      "starPotsCredits": {
+        "1": 0,
+        "2": 0,
+        "3": 0
+      },
+      "unitPool": [
+        "rebel_soldier",
+        "t47_airspeeder",
+        "a_wing",
+        "x_wing"
+      ],
+      "excludeEnemyHeroes": true,
+      "excludeAtAt": true,
+      "spawnScript": [
+        {
+          "turn": 1,
+          "unitId": "probe_droid",
+          "sector": 0,
+          "range": 1,
+          "perks": [
+            "speed_acceleration"
+          ]
+        },
+        {
+          "turn": 1,
+          "unitId": "stormtrooper",
+          "sector": 0,
+          "range": 2,
+          "perks": []
+        },
+        {
+          "turn": 1,
+          "unitId": "probe_droid",
+          "sector": 0,
+          "range": 3,
+          "perks": [
+            "speed_acceleration"
+          ]
+        },
+        {
+          "turn": 1,
+          "unitId": "stormtrooper",
+          "sector": 0,
+          "range": 4,
+          "perks": []
+        },
+        {
+          "turn": 1,
+          "unitId": "stormtrooper",
+          "sector": 1,
+          "range": 1,
+          "perks": []
+        },
+        {
+          "turn": 1,
+          "unitId": "probe_droid",
+          "sector": 1,
+          "range": 2,
+          "perks": [
+            "speed_acceleration"
+          ]
+        },
+        {
+          "turn": 1,
+          "unitId": "stormtrooper",
+          "sector": 1,
+          "range": 3,
+          "perks": []
+        },
+        {
+          "turn": 1,
+          "unitId": "probe_droid",
+          "sector": 1,
+          "range": 4,
+          "perks": [
+            "speed_acceleration"
+          ]
+        },
+        {
+          "turn": 1,
+          "unitId": "probe_droid",
+          "sector": 2,
+          "range": 1,
+          "perks": [
+            "speed_acceleration"
+          ]
+        },
+        {
+          "turn": 1,
+          "unitId": "stormtrooper",
+          "sector": 2,
+          "range": 2,
+          "perks": []
+        },
+        {
+          "turn": 1,
+          "unitId": "probe_droid",
+          "sector": 2,
+          "range": 3,
+          "perks": [
+            "speed_acceleration"
+          ]
+        },
+        {
+          "turn": 1,
+          "unitId": "stormtrooper",
+          "sector": 2,
+          "range": 4,
+          "perks": []
+        },
+        {
+          "turn": 1,
+          "unitId": "stormtrooper",
+          "sector": 3,
+          "range": 1,
+          "perks": []
+        },
+        {
+          "turn": 1,
+          "unitId": "probe_droid",
+          "sector": 3,
+          "range": 2,
+          "perks": [
+            "speed_acceleration"
+          ]
+        },
+        {
+          "turn": 1,
+          "unitId": "stormtrooper",
+          "sector": 3,
+          "range": 3,
+          "perks": []
+        },
+        {
+          "turn": 1,
+          "unitId": "probe_droid",
+          "sector": 3,
+          "range": 4,
+          "perks": [
+            "speed_acceleration"
+          ]
+        }
+      ],
+      "lastScriptedTurn": 2
     }
   ]
 }

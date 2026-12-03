@@ -18,9 +18,15 @@ class AppTheme {
         onSurface: ink,
       ),
       fontFamily: 'Segoe UI',
+      visualDensity: VisualDensity.standard,
     );
     return base.copyWith(
       scaffoldBackgroundColor: const Color(0xFF070B14),
+      textTheme: base.textTheme.apply(
+        bodyColor: ink,
+        displayColor: ink,
+        fontSizeFactor: 1.0,
+      ),
       appBarTheme: const AppBarTheme(
         backgroundColor: Colors.transparent,
         elevation: 0,

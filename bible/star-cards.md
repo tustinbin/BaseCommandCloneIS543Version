@@ -86,7 +86,7 @@ Show **all** catalog rows. `starter=yes` → owned at signup; others **locked**.
 | smart_rocket | Smart Rocket | infantry_boost | 1 | no | observed | When equipped to an infantry unit, it grants Heavy Weapon Perk and adds 3 Firepower. The Rebel Alliance only has soldiers, so based on rank 0, the first hit deals 6 damage, ignoring enemy evasion. |
 | smoke_shell | Smoke Shell | infantry_boost | 2 | no | observed | Adds 2 Evasion when equipped by an Infantry Unit. |
 | stinger_pistol | Stinger Pistol | infantry_boost | 2 | no | observed | When equipped on an infantry unit, any enemy units that survive an engagement with that unit are incapacitated for 2 turns. |
-| base_shield | Base Shield | base_boost | 2 | yes | observed + inferred starter | Rehabilitate the destroyed shields, or overdose the alive shields. The overcharged shield lasts until the next turn starts. |
+| base_shield | Base Shield | base_boost | 2 | yes | invented (product) | Restore all broken shields to intact (blue). Overcharge all shields that were already intact (purple). Overcharge lasts until that sector is hit. |
 | blaster_cannon | Blaster Cannon | base_boost | 1 | no | observed | When used, it attacks a random enemy with 1 damage. The number of attacks is equal to the number of other cards used while holding this card. The number of attacks is displayed at the bottom right of the card.https://en.namu.wiki/w/%EC%8A%A4%ED%83%80%EC%9B%8C%EC%A6%88%20%EB%B0%B0%ED%8B%80%ED%94%84%EB%A1%A0%ED%8A%B8/%EB%B2%A0%EC%9D%B4%EC%8A%A4%20%EC%BB%A4%EB%A7%A8%EB%93%9C#fn-1 |
 | infantry_turret | Infantry Turret | base_boost | 1 | no | observed | Charges base cannon energy to maximum. |
 | antipersonnel_mines | Antipersonnel Mines | base_boost | 2 | no | observed | The first unit to reach range 1 after placing on the base takes 6 damage. |
@@ -110,7 +110,7 @@ Show **all** catalog rows. `starter=yes` → owned at signup; others **locked**.
 | thermal_imploder | Thermal Imploder | attack | 1 | no | observed | Remove one unit immediately and discard it. If you put it in, the time to write it will come. |
 | elite_training | Elite Training | unit_boost | 2 | yes | observed + inferred starter | When equipped on a unit card, it advances by 1 rank. It is very effective for A-wing, where quick promotion is key. |
 | new_orders | New Orders | unit_boost | 2 | yes | observed + inferred starter | When equipped on a unit card, it can attack anywhere on the board. A semi-required card. |
-| squad_leader | Squad Leader | unit_boost | 2 | yes | observed + inferred starter | Grants Squad Leader Perk when equipped on a unit card. |
+| squad_leader | Squad Leader | unit_boost | 2 | yes | observed + inferred starter | Equip on a unit: grants Squad Leader. When that unit finishes combat and leaves hand, draw 1 **unit** into the empty slot (self-replace). |
 | war_veteran | War Veteran | unit_boost | 2 | yes | observed + inferred starter | Adds 2 ATK when equipped to a unit card. |
 | millennium_falcon | Millennium Falcon | special_unit | 1 | no | observed | Unit-like star card: Atk 3 / FP 5 / Eva 2 / HP 6 / Shield 1; First Strike, Squad Leader |
 | r5_d4 | R5-D4 | special_unit | 1 | no | observed | Unit-like star card: Atk 3 / FP 3 / Eva 1 / HP 4; removes enemy perks in coordinate on engage |

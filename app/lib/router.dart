@@ -7,6 +7,7 @@ import 'screens/deck_editor_screen.dart';
 import 'screens/hub_screen.dart';
 import 'screens/leaderboard_screen.dart';
 import 'screens/results_screen.dart';
+import 'screens/siege_route_args.dart';
 import 'screens/sieges_screen.dart';
 
 abstract final class AppRoutes {
@@ -30,15 +31,22 @@ Route<dynamic>? onGenerateAppRoute(RouteSettings settings) {
     case AppRoutes.sieges:
       page = const SiegesScreen();
     case AppRoutes.briefing:
-      page = const BriefingScreen();
+      page = BriefingScreen(
+        siegeId: settings.arguments as String? ?? 'siege_01',
+      );
     case AppRoutes.battlefield:
-      page = const BattlefieldScreen();
+      page = BattlefieldScreen(
+        args: settings.arguments as BattlefieldArgs?,
+      );
     case AppRoutes.results:
-      page = const ResultsScreen();
+      page = ResultsScreen(
+        args: settings.arguments as ResultsArgs?,
+      );
     case AppRoutes.leaderboard:
       page = const LeaderboardScreen();
     case AppRoutes.deckEditor:
-      page = const DeckEditorScreen();
+      final deckId = settings.arguments as String? ?? '';
+      page = DeckEditorScreen(deckId: deckId);
     default:
       page = const AccessScreen();
   }

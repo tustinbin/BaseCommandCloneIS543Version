@@ -26,9 +26,9 @@
   "base": {
     "health": 10,
     "directionalShields": 4,
-    "shieldBreakAttackerDamage": 1,
+    "shieldBreakAttackerDamage": 2,
     "overchargeAttackerDamage": 2,
-    "cannonMaxRange": 3,
+    "cannonMaxRange": 4,
     "cannonEnergyCycle": [
       1,
       3,

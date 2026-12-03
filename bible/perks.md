@@ -17,7 +17,7 @@ Confidence: `observed` unless noted. Evidence: Namu wiki (extract snapshot [`res
 | recovery | Recovery | Full HP at each turn start. | observed |
 | resurrection | Resurrection | After dying once and battle ends, respawn without this perk. | observed |
 | speed_acceleration | Speed Acceleration | Advance **2** spaces per turn. Default on Probe Droid & Speeder Bike. | observed |
-| squad_leader | Squad Leader | Enemy: spawn with +1 extra unit. **Player: after battle, draw a new star card.** | observed |
+| squad_leader | Squad Leader | Enemy: spawn with +1 extra unit. **Player:** after the boosted unit finishes combat and leaves hand (win/lose/stalemate), draw **1 unit** to fill that empty slot (self-replace under the 3-cap). | observed (player rule grilled 2026-11-28; overrides older wiki “draw star”) |
 | important_goal | Important Goal | Must attack the unit with this perk. | observed |
 
 ## Non-perk: unit shields
@@ -34,5 +34,5 @@ Some sieges give enemies **shield layers** (not the Protect perk):
 
 | Topic | Bible rule | Confidence |
 |-------|------------|------------|
-| Player Squad Leader | Draws a **star** card (not a unit card) | observed |
+| Player Squad Leader | After that unit’s engagement resolves, replace the spent **unit** card (not a star). Cap still 3. | observed (grill 2026-11-28) |
 | Evasion model | Flat FP reduction (`FP − evasion`); Miss is separate RNG (omitted in class MVP engine) | observed + invented (product) |

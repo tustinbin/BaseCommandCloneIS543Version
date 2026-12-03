@@ -413,7 +413,157 @@ def build_units() -> dict:
     }
 
 
+def _spawn(
+    turn: int,
+    unit_id: str,
+    sector: int,
+    *,
+    range_: int = 4,
+    perks: list[str] | None = None,
+) -> dict:
+    return {
+        "turn": turn,
+        "unitId": unit_id,
+        "sector": sector,
+        "range": range_,
+        "perks": list(perks or []),
+    }
+
+
+def _siege_01_longevity_script() -> list[dict]:
+    """Longevity script (~50 enemies, turns 1–24) with late heavies. See bible/sieges.md."""
+    trooper = "stormtrooper"
+    probe = "probe_droid"
+    probe_perks = ["speed_acceleration"]
+    speeder = "speeder_bike"
+    tie = "tie_fighter"
+    interceptor = "tie_interceptor"
+    at_st = "at_st"
+    s: list[dict] = []
+
+    # Open 1–6: light
+    s += [
+        _spawn(1, trooper, 0),
+        _spawn(1, probe, 2, perks=probe_perks),
+        _spawn(2, trooper, 1),
+        _spawn(3, probe, 3, perks=probe_perks),
+        _spawn(4, trooper, 0),
+        _spawn(4, trooper, 2),
+        _spawn(5, probe, 1, perks=probe_perks),
+        _spawn(6, trooper, 3),
+        _spawn(6, probe, 0, perks=probe_perks),
+    ]
+
+    # Mid 7–14: two per turn + early heavies
+    mid = [
+        (7, trooper, 1, None),
+        (7, probe, 0, probe_perks),
+        (8, trooper, 2, None),
+        (8, speeder, 3, None),
+        (9, probe, 1, probe_perks),
+        (9, tie, 0, None),
+        (10, trooper, 2, None),
+        (10, probe, 3, probe_perks),
+        (11, trooper, 1, None),
+        (11, interceptor, 0, None),
+        (12, probe, 2, probe_perks),
+        (12, trooper, 3, None),
+        (13, at_st, 0, None),
+        (13, probe, 1, probe_perks),
+        (14, trooper, 2, None),
+        (14, tie, 3, None),
+    ]
+    for turn, unit, sector, perks in mid:
+        s.append(_spawn(turn, unit, sector, perks=perks))
+
+    # Push 15–20: denser + AT-ST / interceptors
+    push = [
+        (15, trooper, 0, None),
+        (15, speeder, 2, None),
+        (16, probe, 1, probe_perks),
+        (16, at_st, 3, None),
+        (16, trooper, 0, None),
+        (17, interceptor, 1, None),
+        (17, trooper, 2, None),
+        (18, trooper, 0, None),
+        (18, probe, 3, probe_perks),
+        (18, tie, 1, None),
+        (19, at_st, 2, None),
+        (19, trooper, 3, None),
+        (20, probe, 0, probe_perks),
+        (20, interceptor, 2, None),
+        (20, trooper, 1, None),
+    ]
+    for turn, unit, sector, perks in push:
+        s.append(_spawn(turn, unit, sector, perks=perks))
+
+    # Finale 21–24: heavy pressure (still no AT-AT / heroes)
+    finale = [
+        (21, at_st, 0, None),
+        (21, trooper, 2, None),
+        (21, probe, 1, probe_perks),
+        (22, interceptor, 3, None),
+        (22, speeder, 0, None),
+        (22, trooper, 1, None),
+        (23, at_st, 2, None),
+        (23, trooper, 1, None),
+        (23, tie, 3, None),
+        (24, interceptor, 0, None),
+        (24, probe, 2, probe_perks),
+        (24, at_st, 1, None),
+    ]
+    for turn, unit, sector, perks in finale:
+        s.append(_spawn(turn, unit, sector, perks=perks))
+
+    return s
+
+
+def _siege_spacing_script() -> list[dict]:
+    """2 enemies in every sector×range cell at turn 1 (32 total)."""
+    s: list[dict] = []
+    for sector in range(4):
+        for rng in range(1, 5):
+            s.append(_spawn(1, "stormtrooper", sector, range_=rng))
+            s.append(
+                _spawn(
+                    1,
+                    "probe_droid",
+                    sector,
+                    range_=rng,
+                    perks=["speed_acceleration"],
+                )
+            )
+    return s
+
+
+def _siege_solo_script() -> list[dict]:
+    """1 enemy in every sector×range cell at turn 1 (16 total)."""
+    s: list[dict] = []
+    for sector in range(4):
+        for rng in range(1, 5):
+            # Alternate art so spokes stay readable.
+            if (sector + rng) % 2 == 0:
+                s.append(_spawn(1, "stormtrooper", sector, range_=rng))
+            else:
+                s.append(
+                    _spawn(
+                        1,
+                        "probe_droid",
+                        sector,
+                        range_=rng,
+                        perks=["speed_acceleration"],
+                    )
+                )
+    return s
+
+
 def build_sieges() -> dict:
+    pool = [
+        "rebel_soldier",
+        "t47_airspeeder",
+        "a_wing",
+        "x_wing",
+    ]
     return {
         "schemaVersion": 1,
         "source": "bible/sieges.md",
@@ -423,56 +573,44 @@ def build_sieges() -> dict:
                 "id": "siege_01",
                 "name": "Welcome to Base Command / The First Line",
                 "unlock": "always",
-                "difficulty": "easy_tutorial",
+                "difficulty": "easy_longevity",
                 "confidence": "invented (product)",
-                "starScoreThresholds": {"1": 100, "2": 250, "3": 500},
+                "starScoreThresholds": {"1": 400, "2": 1000, "3": 2000},
                 "starPotsCredits": {"1": 50, "2": 100, "3": 150},
-                "unitPool": [
-                    "rebel_soldier",
-                    "t47_airspeeder",
-                    "a_wing",
-                    "x_wing",
-                ],
+                "unitPool": list(pool),
                 "excludeEnemyHeroes": True,
                 "excludeAtAt": True,
-                "spawnScript": [
-                    {"turn": 1, "unitId": "stormtrooper", "sector": 0, "range": 4, "perks": []},
-                    {
-                        "turn": 1,
-                        "unitId": "probe_droid",
-                        "sector": 2,
-                        "range": 4,
-                        "perks": ["speed_acceleration"],
-                    },
-                    {"turn": 2, "unitId": "stormtrooper", "sector": 1, "range": 4, "perks": []},
-                    {
-                        "turn": 3,
-                        "unitId": "probe_droid",
-                        "sector": 3,
-                        "range": 4,
-                        "perks": ["speed_acceleration"],
-                    },
-                    {"turn": 4, "unitId": "stormtrooper", "sector": 0, "range": 4, "perks": []},
-                    {"turn": 4, "unitId": "stormtrooper", "sector": 2, "range": 4, "perks": []},
-                    {
-                        "turn": 5,
-                        "unitId": "probe_droid",
-                        "sector": 1,
-                        "range": 4,
-                        "perks": ["speed_acceleration"],
-                    },
-                    {"turn": 6, "unitId": "stormtrooper", "sector": 3, "range": 4, "perks": []},
-                    {"turn": 7, "unitId": "stormtrooper", "sector": 1, "range": 4, "perks": []},
-                    {
-                        "turn": 7,
-                        "unitId": "probe_droid",
-                        "sector": 0,
-                        "range": 4,
-                        "perks": ["speed_acceleration"],
-                    },
-                ],
-                "lastScriptedTurn": 8,
-            }
+                "spawnScript": _siege_01_longevity_script(),
+                "lastScriptedTurn": 25,
+            },
+            {
+                "id": "siege_spacing",
+                "name": "Spacing Test (2-per-cell)",
+                "unlock": "always",
+                "difficulty": "debug_spacing",
+                "confidence": "invented (product)",
+                "starScoreThresholds": {"1": 100, "2": 250, "3": 500},
+                "starPotsCredits": {"1": 0, "2": 0, "3": 0},
+                "unitPool": list(pool),
+                "excludeEnemyHeroes": True,
+                "excludeAtAt": True,
+                "spawnScript": _siege_spacing_script(),
+                "lastScriptedTurn": 2,
+            },
+            {
+                "id": "siege_solo",
+                "name": "Solo Placement Test (1-per-cell)",
+                "unlock": "always",
+                "difficulty": "debug_solo",
+                "confidence": "invented (product)",
+                "starScoreThresholds": {"1": 100, "2": 250, "3": 500},
+                "starPotsCredits": {"1": 0, "2": 0, "3": 0},
+                "unitPool": list(pool),
+                "excludeEnemyHeroes": True,
+                "excludeAtAt": True,
+                "spawnScript": _siege_solo_script(),
+                "lastScriptedTurn": 2,
+            },
         ],
     }
 
@@ -501,9 +639,9 @@ def build_tunables() -> dict:
         "base": {
             "health": 10,
             "directionalShields": 4,
-            "shieldBreakAttackerDamage": 1,
+            "shieldBreakAttackerDamage": 2,
             "overchargeAttackerDamage": 2,
-            "cannonMaxRange": 3,
+            "cannonMaxRange": 4,
             "cannonEnergyCycle": [1, 3, 5],
             "cannonIgnoresEvasion": True,
         },

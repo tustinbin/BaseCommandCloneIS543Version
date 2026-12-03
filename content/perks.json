@@ -77,8 +77,8 @@
     {
       "id": "squad_leader",
       "name": "Squad Leader",
-      "definition": "Enemy: spawn with +1 extra unit. **Player: after battle, draw a new star card.**",
-      "confidence": "observed"
+      "definition": "Enemy: spawn with +1 extra unit. **Player:** after the boosted unit finishes combat and leaves hand (win/lose/stalemate), draw **1 unit** to fill that empty slot (self-replace under the 3-cap).",
+      "confidence": "observed (player rule grilled 2026-11-28; overrides older wiki “draw star”)"
     },
     {
       "id": "important_goal",

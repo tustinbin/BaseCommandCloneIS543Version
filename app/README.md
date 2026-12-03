@@ -4,14 +4,19 @@ Product client for the Base Command clone.
 
 ## Run (Windows)
 
+Requires **Developer Mode** (Flutter plugins use symlinks) and Firebase Android config:
+
+- Place `google-services.json` at `android/app/google-services.json` (gitignored)
+- Email/Password Auth + Firestore enabled on project `base-command-clone-is543`
+
 ```bash
 cd app
 flutter pub get
-flutter run -d chrome
-# or, with emulator running:
-flutter emulators --launch Medium_Phone_API_37.0
+# Android emulator (recommended for Firebase Auth):
 flutter run
 ```
+
+Chrome/web is not configured for this Firebase app yet.
 
 Prefer landscape. Mac: `flutter run` on iOS Simulator when Flutter + Xcode are installed there.
 

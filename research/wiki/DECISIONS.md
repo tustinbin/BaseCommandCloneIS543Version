@@ -19,7 +19,8 @@ Override: edit this log **and** re-promote into bible — bible wins for impleme
 |-------|----------|------------|
 | A-wing rank-0 HP | **7** | `bible/units.md` |
 | Luke Atk / FP | **3 / 4** | `bible/units.md` |
-| Squad Leader (player) | Draw **star** card after battle | `bible/perks.md` |
+| Squad Leader (player) | After boosted unit finishes combat, draw **1 unit** into the empty slot (self-replace; hard cap 3). Overrides older wiki “draw star”. | `bible/perks.md` / `GAME_BIBLE.md` (grill 2026-11-28) |
+| Unit rank / A-Wing zones | Per **card instance** (not per type). A-Wing: unique starting sectors for 4 copies; rank-up unlocks random remaining sector; loss resets that instance. | `bible/units.md` (grill 2026-11-30) |
 | Damage | `FP − evasion` per hit; crit/miss exist on wiki | `bible/GAME_BIBLE.md` |
 | Personal Shield | **+3** shield | `bible/star-cards.md` |
 | Blaster Cannon | 1 dmg × other cards used while holding | `bible/star-cards.md` |
@@ -40,6 +41,8 @@ Override: edit this log **and** re-promote into bible — bible wins for impleme
 | DATA_DESIGN stat | Field renamed to **evasion** (was “defense”) | naming | `DATA_DESIGN.md` / `GAME_BIBLE.md` |
 | Ambiguous translations | Keep wiki text + ambiguity note | inferred | `star-cards.md` |
 
+| Battlefield presentation | On-board duel (attacker model joins cell); red HP pegs + expected-damage pulse; left info strip (phone); both discards on **right** (phone); rank-up toast before flight anim | observed + invented | `GAME_BIBLE.md` (grill 2026-11-30) |
+
 ## Grill status
 
-Frontier closed for bible hard-truth promotion using the table above. Re-open if you override any row (then re-promote).
+Frontier updated 2026-11-30 (battlefield presentation from combat/starcard example shots). Re-open if you override any row (then re-promote).
